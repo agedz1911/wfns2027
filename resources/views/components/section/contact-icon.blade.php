@@ -8,16 +8,16 @@
 
                     <div class="stat-title font-semibold text-[16px]">Contact</div>
                     <div class="stat-desc text-[16px]">
-                        Ms. Silvia <br>
-                        Ms. Jessica <br>
+                        Ms. Ririen <br>
+                        Ms. Dian <br>
                     </div>
                 </div>
                 <div class="stat md:border-r-2">
 
                     <div class="stat-title font-semibold text-[16px]">Phone</div>
                     <div class="stat-desc text-[16px]">
-                        <a class="hover:text-primary hover:underline" href="tel:+62816995230">+62 816 995 230</a> <br>
-                        <a class="hover:text-primary hover:underline" href="tel:+6597525495">+65 9752 5495</a>
+                        <a class="hover:text-primary hover:underline" href="tel:+628111609822">+62 811-1609-822</a> <br>
+                        <a class="hover:text-primary hover:underline" href="tel:+6295333373819">+62 8953-3337-3819</a>
                     </div>
                 </div>
 
@@ -50,7 +50,7 @@
                             <i class="fa fa-user inline-block text-4xl stroke-current"></i>
                         </div>
                         <div class="stat-title font-semibold">Contact</div>
-                        <div class="stat-desc">Ms. Silvia</div>
+                        <div class="stat-desc">Ms. Ririen</div>
                     </div>
 
 
@@ -59,7 +59,7 @@
                             <i class="fa fa-phone inline-block text-4xl stroke-current"></i>
                         </div>
                         <div class="stat-title font-semibold">Phone</div>
-                        <div class="stat-desc"><a class="hover:underline hover:text-primary" href="tel:+62816995230">+62 816 995 230</a></div>
+                        <div class="stat-desc"><a class="hover:underline hover:text-primary" href="tel:+628111609822">+62 811-1609-822</a></div>
                     </div>
 
                     <div class="stat">
