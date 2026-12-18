@@ -10,6 +10,7 @@
                     <div class="stat-desc text-[16px]">
                         Ms. Ririen <br>
                         Ms. Dian <br>
+                        Ms. Jessica
                     </div>
                 </div>
                 <div class="stat md:border-r-2">
@@ -17,7 +18,8 @@
                     <div class="stat-title font-semibold text-[16px]">Phone</div>
                     <div class="stat-desc text-[16px]">
                         <a class="hover:text-primary hover:underline" href="tel:+628111609822">+62 811-1609-822</a> <br>
-                        <a class="hover:text-primary hover:underline" href="tel:+6295333373819">+62 8953-3337-3819</a>
+                        <a class="hover:text-primary hover:underline" href="tel:+6295333373819">+62 8953-3337-3819</a> <br>
+                        <a class="hover:underline hover:text-primary" href="tel:+6597525495">+65 97 525 495</a>
                     </div>
                 </div>
 
