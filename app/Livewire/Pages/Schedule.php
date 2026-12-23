@@ -3,7 +3,6 @@
 namespace App\Livewire\Pages;
 
 use App\Models\ScheduleSession;
-use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -11,20 +10,22 @@ use Livewire\Component;
 class Schedule extends Component
 {
     public $search = '';
-    public $category;
-    public $date;
+    public $category = '';
+    public $date = '';
 
     public function resetDate()
     {
-        $this->date = null;
+        $this->date = '';
     }
     public function resetCategory()
     {
-        $this->category = null;
+        $this->category = '';
     }
 
     public function render()
     {
+        $filterOptions = ScheduleSession::query()->get(['date', 'category_sesi']);
+
         $atglances = ScheduleSession::with('schedules')
             ->where(function ($query) {
                 $query->where('title_ses', 'like', '%' . $this->search . '%')
@@ -41,9 +42,11 @@ class Schedule extends Component
             ->when($this->date, function ($query, $date) {
                 return $query->where('date', $date);
             })
+            ->orderBy('date')
+            ->orderBy('time')
             ->get();
-        $uniqCategories = $atglances->pluck('category_sesi')->unique();
-        $uniqDates = $atglances->pluck('date')->unique()->sort();
+        $uniqCategories = $filterOptions->pluck('category_sesi')->filter()->unique()->sort()->values();
+        $uniqDates = $filterOptions->pluck('date')->filter()->unique()->sort()->values();
         $downloads = \App\Models\DownloadSchedule::all();
         return view('livewire.pages.schedule', [
             'atglances' => $atglances,

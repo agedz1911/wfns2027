@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme Outline — Congress 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --display: 'Plus Jakarta Sans', sans-serif;
+      --navy: #0f172a;
+      --accent: #0d9488;
+      --line: #cbd5e1;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .group-rule {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .group-rule span {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(16px, 2vw, 20px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .group-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--line), transparent);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-session {
+      animation: fadeSlide 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- PAGE HEADER DENGAN VIDEO & BREADCRUMBS -->
+  <section class="relative w-full min-h-[320px] sm:min-h-[380px] flex items-center overflow-hidden bg-slate-900 pt-24 pb-20">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&q=80"
+      class="absolute inset-0 w-full h-full object-cover scale-105"
+    >
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-audience-at-a-conference-watching-a-presentation-43568-large.mp4" type="video/mp4" />
+    </video>
+
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/80 to-teal-950/75"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/40"></div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb">
+          <ol class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-slate-200">
+            <li>
+              <a href="index.html" class="inline-flex items-center gap-1.5 hover:text-teal-300 transition-colors">
+                <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Home</span>
+              </a>
+            </li>
+            <li class="text-slate-400">/</li>
+            <li>
+              <a href="#scientific" class="hover:text-teal-300 transition-colors">Scientific</a>
+            </li>
+            <li class="text-slate-400">/</li>
+            <li class="font-semibold text-teal-300" aria-current="page">Programme Outline</li>
+          </ol>
+        </nav>
+
+        <!-- Page Title -->
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 rounded-full bg-gradient-to-r from-teal-400 to-emerald-400"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Scientific Schedule</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            Programme Outline
+          </h1>
+          <p class="text-slate-200/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Ikhtisar lengkap jadwal harian kongres, sesi pleno utama, simposium paralel, dan lokakarya klinis.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 leading-none overflow-hidden">
+      <svg class="relative block w-full h-10 sm:h-14 text-slate-50" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,40 C300,110 900,-10 1200,50 L1200,120 L0,120 Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- KONTEN PROGRAMME OUTLINE -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+    <!-- Group Rule Header + Tombol Unduh -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div class="group-rule flex-1 !mb-0">
+        <span>Congress Overview</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:border-teal-300 hover:text-teal-700 shadow-xs transition-all">
+          <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Cetak Jadwal
+        </button>
+        <a href="#download-pdf" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download PDF
+        </a>
+      </div>
+    </div>
+
+    <!-- KARTU RINGKASAN AT-A-GLANCE (3 HARI) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+      <button onclick="switchDay('day1')" id="card-day1" class="day-card text-left rounded-2xl p-5 bg-white border-2 border-teal-600 shadow-md shadow-teal-900/5 transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Day 01</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700">Pre-Congress & Opening</span>
+        </div>
+        <h3 class="mt-2 text-lg font-extrabold text-slate-900">Minggu, 15 Agustus 2027</h3>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500">Workshops, Opening Ceremony & Keynote Lecture</p>
+      </button>
+
+      <button onclick="switchDay('day2')" id="card-day2" class="day-card text-left rounded-2xl p-5 bg-white border border-slate-200/80 hover:border-teal-300 shadow-xs transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Day 02</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Main Scientific Day</span>
+        </div>
+        <h3 class="mt-2 text-lg font-extrabold text-slate-900">Senin, 16 Agustus 2027</h3>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500">Plenary Sessions, Parallel Symposia & Gala Dinner</p>
+      </button>
+
+      <button onclick="switchDay('day3')" id="card-day3" class="day-card text-left rounded-2xl p-5 bg-white border border-slate-200/80 hover:border-teal-300 shadow-xs transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Day 03</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Closing & Awards</span>
+        </div>
+        <h3 class="mt-2 text-lg font-extrabold text-slate-900">Selasa, 17 Agustus 2027</h3>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500">Free Paper Finals, Consensus Panel & Closing</p>
+      </button>
+    </div>
+
+    <!-- FILTER KATEGORI SESI -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80">
+      <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
+        <button onclick="filterCategory('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-xs transition-all">
+          Semua Sesi
+        </button>
+        <button onclick="filterCategory('plenary')" data-filter="plenary" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-700 transition-all">
+          Plenary
+        </button>
+        <button onclick="filterCategory('symposium')" data-filter="symposium" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-700 transition-all">
+          Symposium
+        </button>
+        <button onclick="filterCategory('workshop')" data-filter="workshop" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-700 transition-all">
+          Workshop
+        </button>
+        <button onclick="filterCategory('break')" data-filter="break" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-700 transition-all">
+          Networking & Break
+        </button>
+      </div>
+
+      <span id="active-day-badge" class="text-xs sm:text-sm font-semibold text-slate-500">
+        Menampilkan: <strong class="text-slate-900">Day 01 — 15 Agustus 2027</strong>
+      </span>
+    </div>
+
+    <!-- TIMELINE SCHEDULE CONTAINER -->
+    <div id="schedule-container" class="space-y-4">
+
+      <!-- ==================== DAY 1 ==================== -->
+      <div class="day-group space-y-4" data-day="day1">
+        
+        <!-- Item 1 -->
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 hover:border-teal-300 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-300" data-category="break">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">07:30 – 08:30</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Main Foyer Lobby</div>
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">Registration</span>
+                <span class="text-xs text-slate-400">• Welcome Coffee</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Participant Registration & Kit Collection</h3>
+              <p class="text-sm text-slate-600">Pengambilan ID badge, buku program ilmiah, serta akses ke area pameran mitra.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 hover:border-teal-300 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-300" data-category="workshop">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-teal-600 tabular-nums">08:30 – 11:30</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Room A & Room B</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">Workshop • WS-01</span>
+                <span class="text-xs font-medium text-slate-500">Hands-on Clinical Session</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
+                Pre-Congress Masterclass: Microsurgical & Reconstructive Techniques
+              </h3>
+              <p class="text-sm text-slate-600">Pelatihan praktis berbasis simulasi kasus klinis terkini bersama instruktur internasional.</p>
+              <div class="pt-1 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                <span><strong class="text-slate-700">Chair:</strong> Prof. Dr. Hendra Wijaya</span>
+                <span><strong class="text-slate-700">Faculty:</strong> Dr. Kenji Takahashi, Dr. Elena Rostova</span>
+              </div>
+            </div>
+          </div>
+          <span class="absolute bottom-0 left-0 h-0.5 w-0 bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-50/70 via-white to-white border border-teal-200/80 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-300" data-category="plenary">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-teal-700 tabular-nums">13:00 – 15:00</div>
+              <div class="text-xs font-semibold text-teal-600 mt-0.5">Grand Ballroom</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-600 text-white">Plenary • PL-01</span>
+                <span class="text-xs font-semibold text-teal-700">Opening Ceremony & Keynote</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Opening Ceremony & Presidential Keynote: Future Frontiers in Precision Reconstruction
+              </h3>
+              <p class="text-sm text-slate-600">Sambutan resmi komite kongres dilanjutkan kuliah umum pembuka mengenai inovasi teknologi medis global.</p>
+              <div class="pt-1 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                <span><strong class="text-slate-700">Keynote Speaker:</strong> Prof. Michael Anderson (USA)</span>
+              </div>
+            </div>
+          </div>
+          <span class="absolute bottom-0 left-0 h-0.5 w-0 bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 hover:border-teal-300 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-300" data-category="symposium">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">15:30 – 17:30</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Hall 1 & Hall 2</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">Symposium • SYM-01</span>
+                <span class="text-xs text-slate-500">Parallel Track</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
+                Advances in Complex Limb Salvage & Supermicrosurgery
+              </h3>
+              <p class="text-sm text-slate-600">Diskusi panel multi-pusat mengenai pendekatan rekonstruksi jaringan lunak dan vaskular.</p>
+              <div class="pt-1 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                <span><strong class="text-slate-700">Moderator:</strong> Dr. Rina Kusumawardhani</span>
+              </div>
+            </div>
+          </div>
+          <span class="absolute bottom-0 left-0 h-0.5 w-0 bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+        </div>
+
+      </div>
+
+      <!-- ==================== DAY 2 ==================== -->
+      <div class="day-group hidden space-y-4" data-day="day2">
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-50/70 via-white to-white border border-teal-200/80 p-5 sm:p-6 shadow-xs" data-category="plenary">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-teal-700 tabular-nums">08:30 – 10:30</div>
+              <div class="text-xs font-semibold text-teal-600 mt-0.5">Grand Ballroom</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-600 text-white">Plenary • PL-02</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                AI-Assisted Surgical Planning & Robotic Integration
+              </h3>
+              <p class="text-sm text-slate-600">Pemanfaatan pemodelan 3D dan navigasi presisi tinggi dalam praktik klinis modern.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 hover:border-teal-300 p-5 sm:p-6 shadow-xs" data-category="symposium">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">11:00 – 13:00</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Hall 1, 2 & 3</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">Symposium • SYM-02</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Head, Neck & Nerve Reconstruction Updates
+              </h3>
+              <p class="text-sm text-slate-600">Presentasi studi kasus kolaboratif dan pembaruan protokol pasca-operasi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-xs" data-category="break">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">19:00 – 21:30</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Oceanfront Pavilion</div>
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">Social Event</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Congress Gala Dinner & Cultural Night</h3>
+              <p class="text-sm text-slate-600">Malam keakraban seluruh delegasi, pembicara, dan panitia kongres.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== DAY 3 ==================== -->
+      <div class="day-group hidden space-y-4" data-day="day3">
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 hover:border-teal-300 p-5 sm:p-6 shadow-xs" data-category="symposium">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">09:00 – 11:30</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Hall 1 & Hall 2</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">Free Paper Finals</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Young Investigator Award & Best Oral Presentations
+              </h3>
+              <p class="text-sm text-slate-600">Finalis makalah bebas terpilih mempresentasikan hasil riset di hadapan dewan juri.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-item group relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-50/70 via-white to-white border border-teal-200/80 p-5 sm:p-6 shadow-xs" data-category="plenary">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <div class="lg:w-48 shrink-0">
+              <div class="text-base sm:text-lg font-extrabold text-teal-700 tabular-nums">13:30 – 15:30</div>
+              <div class="text-xs font-semibold text-teal-600 mt-0.5">Grand Ballroom</div>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-600 text-white">Closing Ceremony</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Award Announcement, Next Host Handover & Closing Remarks
+              </h3>
+              <p class="text-sm text-slate-600">Pengumuman pemenang abstrak terbaik dan penutupan resmi rangkaian kongres.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pesan Jika Filter Tidak Menemukan Sesi -->
+    <div id="empty-state" class="hidden text-center py-12 px-4 rounded-2xl bg-white border border-slate-200/80">
+      <p class="text-slate-600 font-medium">Tidak ada sesi pada kategori ini untuk hari yang dipilih.</p>
+      <button onclick="filterCategory('all')" class="mt-3 text-sm font-semibold text-teal-600 hover:underline">
+        Tampilkan semua sesi
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    let currentDay = 'day1';
+    let currentFilter = 'all';
+
+    const dayLabels = {
+      day1: 'Day 01 — 15 Agustus 2027',
+      day2: 'Day 02 — 16 Agustus 2027',
+      day3: 'Day 03 — 17 Agustus 2027'
+    };
+
+    function switchDay(day) {
+      currentDay = day;
+
+      // Update tampilan kartu hari
+      document.querySelectorAll('.day-card').forEach(card => {
+        card.classList.remove('border-2', 'border-teal-600', 'shadow-md', 'shadow-teal-900/5');
+        card.classList.add('border', 'border-slate-200/80', 'shadow-xs');
+        card.querySelector('span').classList.replace('text-teal-600', 'text-slate-400');
+      });
+
+      const activeCard = document.getElementById(`card-${day}`);
+      activeCard.classList.remove('border', 'border-slate-200/80', 'shadow-xs');
+      activeCard.classList.add('border-2', 'border-teal-600', 'shadow-md', 'shadow-teal-900/5');
+      activeCard.querySelector('span').classList.replace('text-slate-400', 'text-teal-600');
+
+      // Tampilkan grup hari aktif
+      document.querySelectorAll('.day-group').forEach(group => {
+        if (group.dataset.day === day) {
+          group.classList.remove('hidden');
+        } else {
+          group.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('active-day-badge').innerHTML = `Menampilkan: <strong class="text-slate-900">${dayLabels[day]}</strong>`;
+      applyFilter();
+    }
+
+    function filterCategory(category) {
+      currentFilter = category;
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-xs transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-teal-700 transition-all';
+        }
+      });
+
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const activeGroup = document.querySelector(`.day-group[data-day="${currentDay}"]`);
+      const items = activeGroup.querySelectorAll('.session-item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        if (currentFilter === 'all' || item.dataset.category === currentFilter) {
+          item.classList.remove('hidden');
+          item.classList.remove('animate-session');
+          void item.offsetWidth; // trigger reflow untuk restart animasi
+          item.classList.add('animate-session');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      const emptyState = document.getElementById('empty-state');
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,285 +1,129 @@
 <div>
-
     <section class="relative overflow-hidden bg-[#075a99]">
-        <div
-            class="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgba(18,183,221,0.7),transparent_35%),radial-gradient(circle_at_90%_80%,rgba(20,89,157,0.95),transparent_45%)]">
-        </div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgba(18,183,221,0.7),transparent_35%),radial-gradient(circle_at_90%_80%,rgba(20,89,157,0.95),transparent_45%)]"></div>
         <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-            <h2 class="text-white uppercase text-2xl font-bold tracking-wide lg:text-4xl">Scientific Schedule</h2>
+            <h1 class="text-2xl font-bold uppercase tracking-wide text-white lg:text-4xl">Scientific Schedule</h1>
             <div class="mt-7 h-1 w-20 bg-[#f6c945]"></div>
         </div>
     </section>
 
-    <div class="px-5 md:px-10 pt-0 mt-10 flex flex-col md:flex-row gap-4 justify-center">
-        <label class="input input-lg input-primary rounded-lg w-full max-w-6xl">
-            <i class="fa fa-search opacity-45 text-sm"></i>
-            <input wire:model.live='search' type="text" class="grow" placeholder="Search Topic, Speaker, Room" />
-        </label>
-        <div class="flex flex-col items-center text-center md:text-start md:items-start">
-            @if($downloads->isNotEmpty())
-            <div class="flex gap-1">
-                <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($downloads->first()->schedule) }}" target="_blank" class="btn btn-primary rounded-lg"><i
-                        class="fa fa-download"></i> Download PDF Schedule</a>
-                <p class="text-xs italic">*updated at {{\Carbon\Carbon::parse($downloads->first()->updated_at)->format('F jS, Y')}}</p>
-            </div>
-            <span class="text-xs text-error italic">* The downloadable PDF schedule always reflects the most up-to-date information</span>
-            @endif
-        </div>
-    </div>
-
-    <section class="pt-10 pb-24 px-2 lg:px-5">
-        <div class="flex flex-col lg:flex-row justify-between gap-4">
-            <div class="drawer drawer-end block lg:hidden z-30">
-                <input id="my-drawer-4" type="checkbox" class="drawer-toggle" />
-                <div class="drawer-content">
-                    <!-- Page content here -->
-                    <label for="my-drawer-4"
-                        class="drawer-button btn rounded-lg px-3"><i
-                            class="fa-solid fa-filter"></i> Filter</label>
+    <section class="bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-10 lg:px-8">
+            <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-start">
+                <div class="flex flex-1 items-center gap-4">
+                    <h2 class="shrink-0 text-lg font-bold uppercase tracking-widest text-slate-900 sm:text-xl">Congress Overview</h2>
+                    <div class="h-px flex-1 bg-gradient-to-r from-slate-300 to-transparent"></div>
                 </div>
-                <div class="drawer-side">
-                    <label for="my-drawer-4" aria-label="close sidebar" class="drawer-overlay"></label>
-                    <div class="menu bg-base-200 text-base-content min-h-full w-80 p-4">
-                        <!-- Sidebar content here -->
-                        <div class="my-auto">
-                            <h2 class="card-title">Filter</h2>
-                            <fieldset class="fieldset p-4 bg-base-100 border border-base-300 rounded-box w-64">
-                                <legend class="fieldset-legend">Date</legend>
-                                <div class="flex items-center">
-                                    <select wire:model.live='date' class="select flex-grow">
-                                        <option value="0">Choose a date</option>
-                                        @foreach ($uniqDates as $date)
-                                        <option value="{{ $date }}">{{ \Carbon\Carbon::parse($date)->format('d F Y') }}
-                                        </option>
-                                        @endforeach
-                                    </select>
-                                    @if($date)
-                                    <button wire:click="resetDate" class="btn btn-xs btn-error ml-2">X</button>
-                                    @endif
-                                </div>
-                            </fieldset>
-                            <fieldset class="fieldset p-4 bg-base-100 border border-base-300 rounded-box w-64">
-                                <legend class="fieldset-legend">Session</legend>
-                                <div class="flex items-center">
-                                    <select wire:model.live='category' class="select flex-grow">
-                                        <option value="0">Choose a Session</option>
-                                        @foreach ($uniqCategories as $item)
-                                        <option value="{{ $item }}">{{ $item }}</option>
-                                        @endforeach
-                                    </select>
-                                    @if($category)
-                                    <button wire:click="resetCategory" class="btn btn-xs btn-error ml-2">X</button>
-                                    @endif
-                                </div>
-                            </fieldset>
-                        </div>
+                @if ($downloads->isNotEmpty())
+                <div class="flex flex-col gap-1 md:items-end">
+                    <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($downloads->first()->schedule) }}"
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700">
+                        <i class="fa fa-download" aria-hidden="true"></i> Download PDF Schedule
+                    </a>
+                    <span class="text-xs italic text-slate-500">Updated {{ \Carbon\Carbon::parse($downloads->first()->updated_at)->format('F jS, Y') }}</span>
+                    <span class="text-xs italic text-slate-500">The downloadable PDF schedule always reflects the most up-to-date information.</span>
+                </div>
+                @endif
+            </div>
+
+            <fieldset class="mb-8">
+                <legend class="sr-only">Filter by date</legend>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <label class="cursor-pointer rounded-2xl border-2 p-5 text-left shadow-sm transition focus-within:ring-2 focus-within:ring-sky-500 {{ !$date ? 'border-sky-600 bg-white' : 'border-slate-200 bg-white hover:border-sky-300' }}">
+                        <input type="radio" wire:model.live="date" value="" class="sr-only">
+                        <span class="block text-xs font-bold uppercase tracking-wider {{ !$date ? 'text-sky-600' : 'text-slate-400' }}">Schedule</span>
+                        <span class="mt-2 block text-lg font-extrabold text-slate-900">All dates</span>
+                    </label>
+                    @foreach ($uniqDates as $day)
+                    <label wire:key="date-{{ $day }}" class="cursor-pointer rounded-2xl border-2 p-5 text-left shadow-sm transition focus-within:ring-2 focus-within:ring-sky-500 {{ $date == $day ? 'border-sky-600 bg-white' : 'border-slate-200 bg-white hover:border-sky-300' }}">
+                        <input type="radio" wire:model.live="date" value="{{ $day }}" class="sr-only">
+                        <span class="block text-xs font-bold uppercase tracking-wider {{ $date == $day ? 'text-sky-600' : 'text-slate-400' }}">Day {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="mt-2 block text-lg font-extrabold text-slate-900">{{ \Carbon\Carbon::parse($day)->format('l, d F Y') }}</span>
+                    </label>
+                    @endforeach
+                </div>
+            </fieldset>
+
+            <div class="mb-8 flex flex-col gap-5 border-b border-slate-200 pb-6">
+                <label class="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100">
+                    <i class="fa fa-search text-sm text-slate-400" aria-hidden="true"></i>
+                    <input wire:model.live.debounce.300ms="search" type="search" class="min-w-0 flex-1 border-none bg-transparent text-sm text-slate-800 outline-none"
+                        placeholder="Search topic, speaker, or room" aria-label="Search topic, speaker, or room">
+                </label>
+                <fieldset>
+                    <legend class="sr-only">Filter by session</legend>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition focus-within:ring-2 focus-within:ring-sky-500 {{ !$category ? 'border-sky-600 bg-sky-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700' }}">
+                            <input type="radio" wire:model.live="category" value="" class="sr-only"> All Sessions
+                        </label>
+                        @foreach ($uniqCategories as $item)
+                        <label wire:key="category-{{ $loop->index }}" class="cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition focus-within:ring-2 focus-within:ring-sky-500 {{ $category == $item ? 'border-sky-600 bg-sky-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700' }}">
+                            <input type="radio" wire:model.live="category" value="{{ $item }}" class="sr-only"> {{ $item }}
+                        </label>
+                        @endforeach
                     </div>
-                </div>
+                </fieldset>
             </div>
 
-            <div class="card hidden lg:block lg:w-1/4 bg-base-100 order-1 lg:order-2 shadow-sm">
-                <div class="card-body">
-                    <h2 class="card-title">Filter</h2>
-                    <fieldset class="fieldset p-4 bg-base-100 border border-base-300 rounded-box w-64">
-                        <legend class="fieldset-legend">Date</legend>
-                        <div class="flex items-center">
-                            <select wire:model.live='date' class="select flex-grow">
-                                <option value="0">Choose a date</option>
-                                @foreach ($uniqDates as $date)
-                                <option value="{{ $date }}">{{ \Carbon\Carbon::parse($date)->format('d F Y') }}</option>
-                                @endforeach
-                            </select>
-                            @if($date)
-                            <button wire:click="resetDate" class="btn btn-xs btn-error ml-2">X</button>
-                            @endif
-                        </div>
-                    </fieldset>
-                    <fieldset class="fieldset p-4 bg-base-100 border border-base-300 rounded-box w-64">
-                        <legend class="fieldset-legend">Session</legend>
-                        <div class="flex items-center">
-                            <select wire:model.live='category' class="select flex-grow">
-                                <option value="0">Choose a Session</option>
-                                @foreach ($uniqCategories as $item)
-                                <option value="{{ $item }}">{{ $item }}</option>
-                                @endforeach
-                            </select>
-                            @if($category)
-                            <button wire:click="resetCategory" class="btn btn-xs btn-error ml-2">X</button>
-                            @endif
-                        </div>
-                    </fieldset>
-                </div>
-            </div>
-
-            <div class="w-full lg:w-3/4 order-2 lg:order-1">
-                @foreach ($uniqDates as $date)
-                <div class="text-center lg:text-start border-t border-dashed pt-2">
-                    <h2 class="text-lg font-semibold uppercase text-primary tracking-wider">
-                        {{\Carbon\Carbon::parse($date)->format('l, d F')}}
+            <div class="space-y-8" aria-live="polite">
+                @forelse ($atglances->groupBy('date') as $sessionDate => $sessions)
+                <section wire:key="sessions-{{ $sessionDate ?: 'undated' }}">
+                    <h2 class="mb-4 text-sm font-bold uppercase tracking-widest text-slate-500">
+                        {{ $sessionDate ? \Carbon\Carbon::parse($sessionDate)->format('l, d F Y') : 'Date to be announced' }}
                     </h2>
-                </div>
-                @foreach ($uniqCategories as $item)
-                @if (
-                !($date == '2026-10-08' && ($item == 'Symposium' || $item == 'Master Class' || $item == 'Scientific Competition')) &&
-                !($date == '2026-10-09' && ($item == 'Symposium' || $item == 'Master Class' || $item == 'Scientific Competition')) &&
-                !($date == '2026-10-10' && ($item == 'Workshop' || $item == 'Master Class')) &&
-                !($date == '2026-10-11' && ($item == 'Workshop' ))
-                )
-                <p class="font-semibold tracking-wider my-5"><i
-                        class="fa fa-angle-right text-sm font-semibold"></i> {{$item}}</p>
-                @endif
-                @foreach ($atglances as $atglance)
-                @if ($atglance->category_sesi == $item && $atglance->date == $date)
-
-                <div class="collapse bg-base-100 border border-base-300 my-2">
-                    <input type="radio" name="my-accordion-1" />
-                    <div class="collapse-title font-semibold">{{$atglance->title_ses}} - <span class="text-xs"><i
-                                class="fa fa-map-marker text-primary"></i> {{$atglance->room}} </span></div>
-                    <div class="collapse-content text-sm">
-                        <div class="flex flex-wrap justify-between gap-4 items-start">
-                            <div>
-                                <p class="mb-1">
-                                    <span class="font-semibold">Session:</span> {{$atglance->title_ses}}
-                                </p>
-                                <p class="mb-2"><i class="fa fa-clock text-primary"></i> {{$atglance->time}} | <i
-                                        class="fa fa-map-marker text-primary"></i> {{$atglance->room}}</p>
-                            </div>
-                            <div>
-                                {{-- {{$atglance->category_sesi}} --}}
-                                <p class="font-semibold">Moderator: <span class="font-normal">
-                                        {{$atglance->moderator}}</span></p>
-                                <p class="font-semibold">Panelists: <br> <span class="font-normal">
-                                        {{$atglance->panelist}}</span></p>
-                            </div>
-                        </div>
-                        <div class="overflow-x-auto sm:rounded-lg mt-4 border-t border-dashed border-purple-200">
-                            <table class="table table-md">
-                                <tbody>
-                                    @foreach ($atglance->schedules as $schedule)
-                                    <tr class="border-b border-gray-200 hover:bg-purple-50">
-                                        <td>
-                                            <p>{{$schedule->time_speaker}}</p>
-                                        </td>
-                                        <td class="font-semibold">
-                                            {{$schedule->topic_title}}
-                                            <br><span class="font-normal text-gray-500">Speaker:
-                                                {{$schedule->speaker}}</span>
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-                @endif
-                @endforeach
-                @endforeach
-                @endforeach
-            </div>
-        </div>
-        <div class=" mt-10">
-            <p class="text-sm text-error italic">
-                Note: <br>
-                The scientific schedule is provisional and may be adjusted as required.
-            </p>
-        </div>
-    </section>
-
-    {{-- <section class="faq-general-ques pb-10">
-        <div class="container">
-            <div class="general-ques">
-                <div class="row">
-                    <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
-                        <button class="btn "><i class="fa fa-download"></i> Download Day 1</button>
-                        <button class="btn "><i class="fa fa-download"></i> Download Day 2</button>
-                        <button class="btn "><i class="fa fa-download"></i> Download Day 3</button>
-                    </div>
-
-
-                    <div class="col-lg-12 order-2 order-lg-1 p-2">
-                        <div class="general-ques-right mx-5">
-                            <div class="row gy-3">
-                                <div class="px-3 pb-5">
-                                    <div class="input-group">
-                                        <span class="input-group-text" id="basic-addon1">
-                                            <i class="fa-solid fa-search"></i>
-                                        </span>
-                                        <input type="text" class="form-control border" placeholder="Search Schedule"
-                                            aria-label="Search Schedule" aria-describedby="basic-addon1"
-                                            wire:model.live.debounce.500ms="search">
+                    <div class="space-y-4">
+                        @foreach ($sessions as $atglance)
+                        <details wire:key="session-{{ $atglance->id }}" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-sky-300 hover:shadow-md">
+                            <summary class="flex cursor-pointer list-none flex-col gap-4 p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-8">
+                                <div class="shrink-0 lg:w-48">
+                                    <div class="text-base font-extrabold tabular-nums text-sky-700 sm:text-lg">{{ $atglance->time }}</div>
+                                    <div class="mt-1 text-xs font-medium text-slate-500"><i class="fa fa-map-marker text-sky-600" aria-hidden="true"></i> {{ $atglance->room }}</div>
+                                </div>
+                                <div class="min-w-0 flex-1 space-y-2">
+                                    @if ($atglance->category_sesi)
+                                    <span class="inline-block rounded-md border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700">{{ $atglance->category_sesi }}</span>
+                                    @endif
+                                    <h3 class="text-base font-bold text-slate-900 transition group-hover:text-sky-700 sm:text-lg">{{ $atglance->title_ses }}</h3>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                                        @if ($atglance->moderator)<span><strong class="text-slate-700">Moderator:</strong> {{ $atglance->moderator }}</span>@endif
+                                        @if ($atglance->panelist)<span><strong class="text-slate-700">Panelists:</strong> {{ $atglance->panelist }}</span>@endif
                                     </div>
                                 </div>
+                                <span class="text-xs font-semibold text-sky-700">Session details <i class="fa fa-angle-down ml-1 transition group-open:rotate-180" aria-hidden="true"></i></span>
+                            </summary>
+                            @if ($atglance->schedules->isNotEmpty())
+                            <div class="border-t border-slate-100 px-5 pb-5 sm:px-6 sm:pb-6">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm">
+                                        <caption class="sr-only">Topics and speakers for {{ $atglance->title_ses }}</caption>
+                                        <tbody class="divide-y divide-slate-100">
+                                            @foreach ($atglance->schedules as $schedule)
+                                            <tr>
+                                                <td class="whitespace-nowrap py-3 pr-6 align-top text-slate-500">{{ $schedule->time_speaker }}</td>
+                                                <td class="py-3 text-slate-800">
+                                                    <span class="font-semibold">{{ $schedule->topic_title }}</span>
+                                                    <span class="block text-slate-500">Speaker: {{ $schedule->speaker }}</span>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-
-                            @foreach ($uniqDates as $date)
-                            <div class="section-title py-2 text-center text-lg-start">
-                                <h4 class="mb-1">{{\Carbon\Carbon::parse($date)->format('l, d F')}}</h4>
-</div>
-@foreach ($uniqCategories as $item)
-@if (
-!($date == '2025-09-25' && ($item == 'Workshop' ))
-)
-<p class="mb-0 mt-5">{{$item}}</p>
-
-<div class="faq-accordion p-4 bg-lightgrey rounded border-2 border-light-subtle ">
-    <div class="accordion accordion-faq " id="accordionFlushExample">
-        @foreach ($atglances as $atglance)
-        @if ($atglance->category_sesi == $item && $atglance->date == $date)
-        <div class="accordion-item border mb-1 rounded">
-            <p class="accordion-header p-4">
-                <button class="accordion-button collapsed fw-semibold p-0" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#{{$loop->index}}"
-                    aria-expanded="false" aria-controls="tes">
-                    {{$atglance->title_ses}} - <small class="fst-italic"> {{$atglance->room}}</small>
-
-                </button>
-            </p>
-            <div id="{{$loop->index}}" class="accordion-collapse collapse"
-                data-bs-parent="#accordionFlushExample">
-                <div class="accordion-body bg-lightgrey">
-                    <div class="px-0">
-                        <h4>{{$atglance->title_ses}}</h4>
-                        <p class="black mb-2">{{$atglance->time}} | {{$atglance->room}}</p>
-                        <p class="black mb-2"></p>
-                        <p class="mb-0">Moderator : <span
-                                class="black fw-semibold">{{$atglance->moderator}}
-                            </span></p>
-                        <p class="">Panelist : <span
-                                class="black fw-semibold">{{$atglance->panelist}}
-                            </span></p>
+                            @endif
+                        </details>
+                        @endforeach
                     </div>
-                    <div class="table-responsive">
-                        <table class="table rounded table-hover">
-                            <tbody>
-                                @foreach ($atglance->schedules as $schedule)
-                                <tr>
-                                    <td>{{$schedule->time_speaker}}</td>
-                                    <td><span
-                                            class="black fw-bold">{{$schedule->topic_title}}</span>
-                                        <br><small>Speaker: {{$schedule->speaker}}</small>
-                                    </td>
-                                    <td></td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                </section>
+                @empty
+                <div class="rounded-2xl border border-slate-200 bg-white px-4 py-12 text-center text-sm text-slate-600">
+                    No sessions found for the selected filters.
                 </div>
+                @endforelse
             </div>
-        </div>
 
-        @endif
-        @endforeach
-    </div>
-</div>
-@endif
-@endforeach
-@endforeach
-</div>
-</div>
-</div>
-</div>
-</div>
-</section> --}}
+            <p class="mt-10 text-sm italic text-slate-500">Note: The scientific schedule is provisional and may be adjusted as required.</p>
+        </div>
+    </section>
 </div>
